@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cortexa Electronics - Financial & Technical Quotation System</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <style>
+        /* ============================================================
+           Cortexa Electronics - Premium Green & Beige Theme
+           v2.0 - Print-safe, professional edition
+           ============================================================ */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 16px; line-height: 1.7; color: #2C3E2D; background: #FEFCF8;
+            overflow-x: hidden; -webkit-font-smoothing: antialiased;
+        }
+        img { max-width: 100%; height: auto; display: block; }
+        button { cursor: pointer; font-family: inherit; border: none; background: none; }
+        input, textarea { font-family: inherit; }
+        h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; line-height: 1.2; }
+
+        :root {
+            --primary: #1B4D3E; --primary-dark: #143D31; --primary-glow: #40916C;
+            --accent: #C9A84C; --dark: #0A1F14;
+            --gray-700: #4A5D4A; --gray-600: #6B7D6B; --gray-300: #BCC8BC;
+            --gray-200: #D9E4D9; --gray-100: #F0F4F0;
+            --white: #FFFFFF; --cream: #FEFCF8;
+            --gradient-primary: linear-gradient(135deg, #1B4D3E 0%, #40916C 100%);
+            --gradient-hero: linear-gradient(160deg, #0A1F14 0%, #0D2818 40%, #1B4D3E 100%);
+            --gradient-glow: linear-gradient(135deg, #40916C 0%, #C9A84C 100%);
+            --shadow-md: 0 8px 24px rgba(27, 77, 62, 0.12);
+            --shadow-lg: 0 20px 60px rgba(27, 77, 62, 0.16);
+            --radius-sm: 8px; --radius-lg: 20px;
+            --transition: all 0.3s ease;
+        }
+        .container { max-width: 1440px; margin: 0 auto; padding: 0 24px; width: 100%; }
+
+        /* ===================== BUTTONS ===================== */
+        .btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 12px 24px; font-size: 15px; font-weight: 600;
+            border-radius: var(--radius-sm); transition: var(--transition);
+            cursor: pointer; border: 2px solid transparent; white-space: nowrap;
+        }
+        .btn-primary { background: var(--gradient-primary); color: var(--white); box-shadow: 0 8px 24px rgba(27, 77, 62, 0.3); }
+        .btn-primary:hover { transform: translateY(-2px); }
+        .btn-accent { background: var(--gradient-glow); color: var(--white); box-shadow: 0 8px 24px rgba(201, 168, 76, 0.3); }
+        .btn-accent:hover { transform: translateY(-2px); }
+        .btn-light { background: var(--white); color: var(--primary); border: 1px solid var(--gray-200); }
+        .btn-light:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .btn-danger { background: #dc3545; color: white; padding: 6px 12px; font-size: 13px; border-radius: 6px; }
+        .btn-danger:hover { background: #c82333; }
+        .btn-success { background: #25D366; color: white; box-shadow: 0 8px 24px rgba(37, 211, 102, 0.3); }
+        .btn-success:hover { transform: translateY(-2px); }
+        .btn-info { background: #0d6efd; color: white; box-shadow: 0 8px 24px rgba(13, 110, 253, 0.3); }
+        .btn-info:hover { transform: translateY(-2px); }
+        .btn-sm { padding: 8px 16px; font-size: 13px; }
+        .btn-xs { padding: 5px 10px; font-size: 12px; }
+
+        /* ===================== HEADER / FOOTER ===================== */
+        .site-header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        .site-header .container {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 16px 24px;
+        }
+        .site-logo { display: inline-flex; align-items: center; gap: 15px; color: var(--primary); text-decoration: none; }
+        .logo-icon { width: 50px; height: 50px; border-radius: 15px; overflow: hidden; box-shadow: 0 0 20px rgba(64, 145, 108, 0.5); }
+        .header-logo-img {
+            max-height: 55px; width: auto; height: auto; display: block;
+            object-fit: contain;
+        }
+        /* Hide the text logo by default — the image is the primary brand mark.
+           The .logo-text stays in the DOM as a fallback (shown only via JS
+           when the image fails to load). */
+        .site-logo .logo-text { display: none; }
+        .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+        .logo-name { font-size: 22px; font-weight: 700; letter-spacing: 0.05em; }
+        .logo-tag { font-size: 11px; color: var(--gray-600); letter-spacing: 0.08em; text-transform: uppercase; }
+
+        .site-footer { background: var(--dark); color: var(--gray-300); padding: 20px 0; margin-top: 20px; }
+        .footer-content { display: flex; justify-content: center; align-items: center; gap: 24px; flex-wrap: wrap; text-align: center; }
+        .footer-content span { color: var(--gray-300); font-size: 14px; }
+        .footer-content i { color: var(--accent); margin-right: 0px; font-style: normal; }
+        .footer-content a { color: inherit; text-decoration: none; }
+
+        /* ===================== AUTH ===================== */
+        .auth-container {
+            display: flex; align-items: center; justify-content: center;
+            min-height: 100vh; background: var(--gradient-hero);
+            padding: 100px 20px;
+        }
+        .auth-card {
+            background: var(--white); padding: 40px;
+            border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);
+            width: 100%; max-width: 440px;
+        }
+        .auth-form input {
+            width: 100%; padding: 14px 16px; font-family: inherit; font-size: 15px;
+            color: var(--dark); background: var(--gray-100);
+            border: 2px solid transparent; border-radius: var(--radius-sm);
+            margin-bottom: 12px;
+        }
+        .auth-form input:focus { outline: none; border-color: var(--primary); background: var(--white); }
+
+        /* ===================== DASHBOARD ===================== */
+        .dashboard-layout {
+            display: flex; gap: 24px;
+            max-width: 1440px; margin: 120px auto 40px; padding: 0 24px;
+        }
+        .main-content { flex: 3; min-width: 0; }
+        .sidebar-reports { flex: 1; min-width: 250px; }
+
+        .card-premium {
+            background: var(--white); padding: 32px;
+            border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
+            margin-bottom: 32px;
+        }
+        .d-flex { display: flex; }
+        .justify-between { justify-content: space-between; }
+        .align-center { align-items: center; }
+        .gap-3 { gap: 16px; }
+        .text-center { text-align: center; }
+        .mb-3 { margin-bottom: 16px; }
+        .mt-4 { margin-top: 24px; }
+        .mt-5 { margin-top: 32px; }
+        .live-time { font-size: 1.1rem; font-weight: 700; color: var(--primary); font-family: 'Courier New', monospace; }
+        .header-center { text-align: center; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--gray-100); }
+        .header-center img {
+            max-width: 280px; width: 100%; height: auto;
+            margin: 0 auto 12px; object-fit: contain;
+        }
+        .header-center h2 { color: var(--primary-dark); margin-bottom: 8px; font-size: 1.6rem; }
+
+        .tabs-menu {
+            display: flex; gap: 10px; margin-bottom: 24px;
+            background: var(--gray-100); padding: 10px;
+            border-radius: var(--radius-sm); justify-content: center; flex-wrap: wrap;
+        }
+        .tab-btn {
+            padding: 10px 24px; border-radius: 6px; font-weight: 600;
+            color: var(--gray-700); transition: var(--transition);
+        }
+        .tab-btn.active { background: var(--gradient-primary); color: var(--white); box-shadow: 0 4px 12px rgba(27, 77, 62, 0.2); }
+
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+        .form-group label { display: block; font-size: 14px; font-weight: 600; color: var(--gray-700); margin-bottom: 8px; }
+        .form-control {
+            width: 100%; padding: 12px 16px; border: 1px solid var(--gray-200);
+            border-radius: var(--radius-sm); font-family: inherit; font-size: 14px;
+            background: var(--white);
+        }
+        .form-control:focus { outline: none; border-color: var(--primary); background: var(--white); box-shadow: 0 0 0 3px rgba(27, 77, 62, 0.1); }
+
+        /* ===================== TABLE ===================== */
+        .table-responsive { overflow-x: auto; }
+        table.quotation-table {
+            width: 100%; border-collapse: collapse; margin-top: 16px;
+            min-width: 1100px; table-layout: fixed; background: var(--white);
+        }
+        table.quotation-table th {
+            background: var(--primary-dark); color: var(--white);
+            padding: 12px 8px; font-size: 13px; text-align: center; font-weight: 600;
+        }
+        table.quotation-table td { padding: 8px; border: 1px solid var(--gray-200); text-align: center; vertical-align: middle; }
+        table.quotation-table input {
+            width: 100%; padding: 8px 10px; border: 1px solid var(--gray-200);
+            border-radius: 6px; font-family: inherit; font-size: 14px;
+            background: var(--cream); text-align: center;
+        }
+        table.quotation-table input:focus { outline: none; border-color: var(--primary-glow); background: var(--white); }
+        table.quotation-table input[readonly] { background: #e9ecef; font-weight: bold; color: var(--primary-dark); }
+        table.quotation-table textarea {
+            width: 100%; min-height: 38px; padding: 8px 10px;
+            border: 1px solid var(--gray-200); border-radius: 6px;
+            font-family: inherit; font-size: 14px; background: var(--cream);
+            text-align: center; resize: none; overflow: hidden; line-height: 1.4;
+            transition: height 0.15s ease;
+        }
+        table.quotation-table textarea:focus { outline: none; border-color: var(--primary-glow); background: var(--white); }
+        table.quotation-table .col-num { width: 50px; }
+        table.quotation-table .col-action { width: 60px; }
+
+        /* ===================== TOTALS PANEL ===================== */
+        .totals-panel {
+            display: flex; justify-content: flex-end; margin-top: 16px;
+        }
+        .totals-box {
+            background: linear-gradient(135deg, #F0F4F0 0%, #FEFCF8 100%);
+            border: 2px solid var(--primary); border-radius: var(--radius-sm);
+            padding: 16px 24px; min-width: 320px;
+        }
+        .totals-box .total-row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 6px 0; font-size: 15px;
+        }
+        .totals-box .total-row .label { color: var(--gray-700); font-weight: 600; }
+        .totals-box .total-row .value { color: var(--primary-dark); font-weight: 700; font-family: 'Courier New', monospace; }
+        .totals-box .total-row.grand {
+            border-top: 2px dashed var(--primary); margin-top: 8px; padding-top: 12px;
+        }
+        .totals-box .total-row.grand .label { font-size: 17px; color: var(--primary-dark); }
+        .totals-box .total-row.grand .value { font-size: 19px; color: var(--accent); }
+
+        /* ===================== SIGNATURES ===================== */
+        .signatures {
+            display: flex; justify-content: space-between; margin-top: 30px;
+            padding: 0 20px; gap: 20px;
+        }
+        .signature-box {
+            text-align: center; width: 100%; max-width: 320px;
+            background: var(--gray-100); padding: 16px;
+            border-radius: 12px; border: 1px solid var(--gray-200);
+        }
+        .party-name-display { font-weight: 700; color: var(--dark); min-height: 24px; margin-bottom: 10px; font-size: 16px; }
+        .signature-preview {
+            height: 100px; border: 1px dashed var(--gray-300);
+            margin-bottom: 10px; display: flex; align-items: center;
+            justify-content: center; background: var(--white);
+            border-radius: 8px; overflow: hidden; color: var(--gray-600); font-size: 13px;
+        }
+        .signature-preview img { max-height: 90px; max-width: 100%; }
+        .signature-line { border-top: 2px solid var(--dark); margin-top: 10px; padding-top: 8px; font-weight: 600; }
+        .signature-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; justify-content: center; }
+        .signature-actions .btn { padding: 6px 12px; font-size: 12px; flex: 1 1 auto; justify-content: center; }
+
+        /* ===================== SIG MODAL ===================== */
+        .sig-modal {
+            display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(10, 31, 20, 0.85); z-index: 9999;
+            align-items: center; justify-content: center; padding: 20px;
+        }
+        .sig-modal.active { display: flex; }
+        .sig-modal-content {
+            background: var(--white); padding: 30px; border-radius: var(--radius-lg);
+            max-width: 500px; width: 100%; box-shadow: var(--shadow-lg);
+        }
+        .sig-modal-content h3 { color: var(--primary-dark); margin-bottom: 16px; text-align: center; }
+        .sig-canvas-wrap {
+            border: 2px solid var(--gray-300); border-radius: var(--radius-sm);
+            background: #fafafa; margin-bottom: 16px; touch-action: none; width: 100%;
+        }
+        .sig-canvas-wrap canvas {
+            display: block; width: 100% !important; height: 200px;
+            cursor: crosshair; border-radius: 6px;
+        }
+        .sig-modal-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+        /* ===================== ACTION BUTTONS ===================== */
+        .action-buttons {
+            display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+            border-top: 1px solid var(--gray-200); padding-top: 24px; margin-top: 32px;
+        }
+
+        /* ===================== SIDEBAR ===================== */
+        .sidebar-card {
+            background: var(--white); padding: 24px; border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md); margin-bottom: 24px; position: sticky; top: 100px;
+        }
+        .sidebar-card h4 {
+            color: var(--primary-dark); margin-bottom: 16px;
+            border-bottom: 2px solid var(--gray-100); padding-bottom: 10px;
+        }
+        .report-item {
+            display: block; padding: 12px; background: var(--gray-100);
+            margin-bottom: 8px; border-radius: 8px; color: var(--primary-dark);
+            font-weight: 600; text-decoration: none; transition: var(--transition);
+            cursor: pointer; text-align: center; border: none; width: 100%;
+        }
+        .report-item:hover { background: var(--primary); color: var(--white); transform: translateY(-2px); }
+
+        /* ===================== HISTORY ===================== */
+        .history-section { margin-top: 40px; }
+        .history-search { margin-bottom: 20px; display: flex; justify-content: center; }
+        .history-search input {
+            max-width: 500px; width: 100%; padding: 14px 20px;
+            border: 2px solid var(--gray-200); border-radius: 50px;
+            font-size: 15px; transition: var(--transition);
+        }
+        .history-search input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(27, 77, 62, 0.1); }
+
+        .quote-list-item {
+            background: var(--white); padding: 16px 24px; border-radius: var(--radius-sm);
+            margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            display: flex; justify-content: space-between; align-items: center;
+            border-left: 4px solid var(--primary); transition: var(--transition); gap: 12px;
+        }
+        .quote-list-item:hover { transform: translateX(4px); box-shadow: var(--shadow-md); }
+        .quote-list-item .quote-info { flex: 1; min-width: 0; }
+        .quote-list-item .quote-actions { display: flex; gap: 8px; flex-shrink: 0; }
+
+        .hidden { display: none !important; }
+
+        /* ===================== TOAST ===================== */
+        .toast {
+            position: fixed; bottom: 30px; right: 30px; z-index: 10000;
+            background: var(--primary); color: white; padding: 14px 22px;
+            border-radius: var(--radius-sm); box-shadow: var(--shadow-lg);
+            transform: translateY(120%); transition: transform 0.35s ease;
+            font-weight: 600; max-width: 320px;
+        }
+        .toast.show { transform: translateY(0); }
+        .toast.error { background: #dc3545; }
+        .toast.success { background: #25D366; }
+        .toast.warn { background: var(--accent); color: var(--dark); }
+
+        /* ===================== RESPONSIVE ===================== */
+        @media (max-width: 1024px) {
+            .dashboard-layout { flex-direction: column; }
+            .sidebar-reports { width: 100%; }
+            .sidebar-card { position: static; }
+        }
+        @media (max-width: 768px) {
+            .signatures { flex-direction: column; align-items: center; }
+            .tabs-menu { flex-direction: column; }
+            .action-buttons .btn { flex: 1 1 45%; justify-content: center; }
+        }
+
+        /* إزالة أسهم حقول الأرقام (Spin Buttons) */
+        input[type="number"]::-webkit-outer-spin-button,
+        input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none; margin: 0;
+        }
+        input[type="number"] { -moz-appearance: textfield; }
+
+        /* ============================================================
+           PROFESSIONAL PRINT STYLES  (NO DATA LOSS)
+           Strategy: use a print-only shadow layer #printShadow.
+           The on-screen table is hidden during print; the shadow
+           table is built from the live data (text only, no inputs).
+           Data is NEVER lost.
+           ============================================================ */
+        .print-header, .print-only, #printShadow { display: none; }
+
+        @media print {
+            @page { size: A4 landscape; margin: 8mm 10mm; }
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+            body { background: white !important; color: #000 !important; font-size: 9.5pt; }
+
+            /* In print mode: hide the on-screen app, show only the print shadow */
+            #authView, #masthead, .site-footer, .dashboard-layout, .toast, .sig-modal { display: none !important; }
+            /* Safety net: kill any rogue fixed-position overlay that bleeds into print */
+            .toast, [class*="toast-"], [class*="notification"], [class*="overlay"] { display: none !important; }
+            #printShadow { display: block !important; width: 100%; }
+
+            html, body, .dashboard-layout, .main-content, .card-premium, .table-responsive {
+                overflow: visible !important; margin: 0; padding: 0;
+            }
+            .dashboard-layout { display: block; }
+            .main-content { flex: none; max-width: 100%; width: 100%; }
+            .card-premium { box-shadow: none !important; border: none !important; padding: 0 !important; margin: 0 !important; }
+
+            /* ====================================================
+               PRINT HEADER (built in JS as well for full control)
+               ==================================================== */
+            .p-header {
+                display: flex; align-items: flex-start; justify-content: space-between;
+                border-bottom: 3px solid #1B4D3E; padding-bottom: 10px; margin-bottom: 12px;
+                page-break-inside: avoid;
+            }
+            .p-header .p-logo { flex: 0 0 auto; }
+            .p-header .p-logo img { max-width: 220px; height: auto; max-height: 70px; }
+            .p-header .p-title {
+                flex: 1; text-align: center; padding: 0 16px;
+            }
+            .p-header .p-title h1 {
+                color: #1B4D3E; font-size: 18pt; margin: 0 0 4px;
+                font-weight: 700; letter-spacing: 0.5px;
+            }
+            .p-header .p-title .p-sub {
+                color: #555; font-size: 9pt;
+            }
+            .p-header .p-meta {
+                flex: 0 0 auto; text-align: left; font-size: 9pt; line-height: 1.6; min-width: 200px;
+            }
+            .p-header .p-meta strong { color: #1B4D3E; }
+            .p-header .p-meta .p-badge {
+                display: inline-block; padding: 3px 10px; border-radius: 12px;
+                background: #C9A84C; color: #0A1F14; font-weight: 700; font-size: 8.5pt;
+                margin-top: 4px;
+            }
+
+            /* Parties info grid */
+            .p-parties {
+                display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+                margin-bottom: 12px; page-break-inside: avoid;
+            }
+            .p-party {
+                border: 1.5px solid #1B4D3E; border-radius: 6px; padding: 10px 12px;
+                background: #f8f9fa !important;
+            }
+            .p-party h3 {
+                font-size: 10pt; color: #1B4D3E; margin-bottom: 6px;
+                border-bottom: 1px solid #1B4D3E; padding-bottom: 4px;
+            }
+            .p-party .p-row { font-size: 8.5pt; line-height: 1.5; }
+            .p-party .p-row strong { color: #1B4D3E; }
+
+            /* Items table */
+            .p-table {
+                width: 100% !important; border-collapse: collapse !important;
+                border: 2px solid #1B4D3E !important; margin-bottom: 8px;
+                page-break-inside: auto;
+            }
+            .p-table thead { display: table-header-group; }
+            .p-table tr { page-break-inside: avoid; }
+            .p-table th {
+                background: #1B4D3E !important; color: #fff !important;
+                padding: 8px 4px !important; font-size: 8.5pt !important;
+                font-weight: 700 !important; border: 1px solid #0d3528 !important;
+                text-align: center !important;
+            }
+            .p-table td {
+                border: 1px solid #1B4D3E !important; padding: 6px 5px !important;
+                font-size: 8.5pt !important; background: #fff !important;
+                vertical-align: middle !important; text-align: center !important;
+                word-break: break-word !important;
+            }
+            .p-table td.t-item { text-align: left; }
+            .p-table td.t-notes { text-align: left; }
+            .p-table .num { text-align: center; }
+            .p-table .money { text-align: right; font-family: 'Courier New', monospace; }
+
+            /* Totals */
+            .p-totals {
+                display: flex; justify-content: flex-end; margin: 8px 0 12px;
+                page-break-inside: avoid;
+            }
+            .p-totals-box {
+                min-width: 320px; border: 2px solid #1B4D3E; border-radius: 6px;
+                overflow: hidden;
+            }
+            .p-totals-box .p-tot-row {
+                display: flex; justify-content: space-between; padding: 6px 12px;
+                font-size: 9.5pt; background: #f8f9fa;
+            }
+            .p-totals-box .p-tot-row.alt { background: #fff; }
+            .p-totals-box .p-tot-row .lbl { color: #1B4D3E; font-weight: 600; }
+            .p-totals-box .p-tot-row .val { font-family: 'Courier New', monospace; font-weight: 700; }
+            .p-totals-box .p-tot-row.grand {
+                background: #f8f9fa !important; color: #1B4D3E !important;
+                font-size: 11pt; font-weight: 700;
+                border-top: 2px solid #1B4D3E;
+                border-bottom: 2px solid #1B4D3E;
+            }
+            .p-totals-box .p-tot-row.grand .lbl, .p-totals-box .p-tot-row.grand .val { color: #1B4D3E !important; }
+
+            /* Signatures */
+            .p-sigs {
+                display: flex; gap: 24px; margin-top: 24px; padding: 0 8px;
+                page-break-inside: avoid;
+            }
+            .p-sig {
+                flex: 1; border: 1.5px solid #1B4D3E; border-radius: 8px;
+                padding: 12px; text-align: center; background: #fff !important;
+            }
+            .p-sig h4 { color: #1B4D3E; font-size: 10pt; margin-bottom: 4px; }
+            .p-sig .p-sig-name { font-size: 9pt; color: #333; margin-bottom: 8px; }
+            .p-sig .p-sig-box {
+                height: 80px; border: 1px dashed #1B4D3E; border-radius: 4px;
+                display: flex; align-items: center; justify-content: center;
+                background: #fff !important; margin-bottom: 6px; overflow: hidden;
+            }
+            .p-sig .p-sig-box img { max-height: 70px; max-width: 90%; }
+            .p-sig .p-sig-line {
+                border-top: 1.5px solid #1B4D3E; padding-top: 4px;
+                font-size: 8.5pt; color: #1B4D3E; font-weight: 600;
+            }
+
+            /* Print footer (hidden — user requested no page-numbering / footer box) */
+            .p-footer { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="masthead" class="site-header hidden">
+        <div class="container">
+            <a href="#home" class="site-logo">
+                <img src="assets/logo.png" alt="Cortexa Electronics Logo" class="header-logo-img"
+                     onerror="this.onerror=null;this.style.display='none';var t=this.nextElementSibling;if(t)t.style.display='flex';">
+                <div class="logo-text">
+                    <span class="logo-name">CORTEXA</span>
+                    <span class="logo-tag" data-ar="إلكترونيات" data-en="Electronics">Electronics</span>
+                </div>
+            </a>
+            <div class="d-flex align-center gap-3">
+                <button class="btn btn-light btn-sm" onclick="toggleLanguage()" id="langBtn">AR</button>
+                <button class="btn btn-accent btn-sm" onclick="logout()" data-ar="تسجيل خروج" data-en="Logout">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Signature Drawing Modal -->
+    <div id="sigModal" class="sig-modal">
+        <div class="sig-modal-content">
+            <h3 data-ar="رسام التوقيع" data-en="Signature Pad">Signature Pad</h3>
+            <p style="text-align: center; color: var(--gray-600); font-size: 13px; margin-bottom: 12px;"
+               data-ar="قم بالتوقيع باستخدام الماوس أو الإصبع" data-en="Draw your signature using mouse or touch">Draw your signature using mouse or touch</p>
+            <div class="sig-canvas-wrap">
+                <canvas id="sigPadCanvas" width="800" height="300"></canvas>
+            </div>
+            <div class="sig-modal-actions">
+                <button class="btn btn-light btn-sm" onclick="clearSigPad()" data-ar="مسح" data-en="Clear">Clear</button>
+                <button class="btn btn-light btn-sm" onclick="undoSigStroke()" data-ar="تراجع" data-en="Undo">Undo</button>
+                <button class="btn btn-primary btn-sm" id="sigSaveBtn" data-ar="حفظ التوقيع" data-en="Save Signature">Save Signature</button>
+                <button class="btn btn-light btn-sm" onclick="closeSigModal()" data-ar="إلغاء" data-en="Cancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth View -->
+    <div id="authView" class="auth-container">
+        <div class="auth-card">
+            <div class="text-center mb-3">
+                <h3 data-ar="دخول المدير" data-en="Manager Login">Manager Login</h3>
+                <p style="color: var(--gray-600); font-size: 14px;"
+                   data-ar="نظام الفواتير والعروض الفنية" data-en="Financial & Technical Quotation System">Financial & Technical Quotation System</p>
+            </div>
+            <div class="auth-form">
+                <input type="email" id="email" placeholder="Email address" value="admin@cortexa-electronics.com">
+                <input type="password" id="password" placeholder="Password" value="Cortexa@2024">
+                <button class="btn btn-primary" style="width: 100%; justify-content: center;"
+                        onclick="login()" data-ar="الدخول للوحة التحكم" data-en="Login to Dashboard">Login to Dashboard</button>
+                <div id="loginError" style="color: #dc3545; text-align: center; margin-top: 12px; font-size: 14px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard View -->
+    <div id="dashboardView" class="dashboard-layout hidden">
+        <div class="main-content">
+            <div class="card-premium">
+
+                <!-- Centered Header (screen) -->
+                <div class="header-center">
+                    <img src="assets/logo.png" alt="Cortexa Logo"
+                         onerror="this.onerror=null;this.style.display='none'">
+                    <h2 id="docTitle" data-ar="عرض سعر فني ومالي" data-en="Financial & Technical Quotation">Financial &amp; Technical Quotation</h2>
+                    <div>
+                        <span style="color: var(--gray-600); display: block; font-size: 14px;"
+                              data-ar="تاريخ الفاتورة" data-en="Invoice Date">Invoice Date</span>
+                        <span id="recordTimestamp" class="live-time">--</span>
+                    </div>
+                </div>
+
+                <!-- Centered Tabs Menu -->
+                <div class="tabs-menu">
+                    <button class="tab-btn active" onclick="setInvoiceType('quotation', this)"
+                            data-ar="عرض سعر" data-en="Quotation">Quotation</button>
+                    <button class="tab-btn" onclick="setInvoiceType('purchase', this)"
+                            data-ar="فاتورة شراء" data-en="Purchase Invoice">Purchase Invoice</button>
+                    <button class="tab-btn" onclick="setInvoiceType('sales', this)"
+                            data-ar="فاتورة مبيع" data-en="Sales Invoice">Sales Invoice</button>
+                </div>
+
+                <!-- Customer Details -->
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label data-ar="رقم الفاتورة" data-en="Invoice ID">Invoice ID</label>
+                        <input type="text" class="form-control" id="quoteIdDisplay" readonly placeholder="Auto Generated">
+                    </div>
+                    <div class="form-group">
+                        <label data-ar="اسم الشركة / الزبون" data-en="Company / Customer Name">Company / Customer Name</label>
+                        <input type="text" class="form-control" id="secondPartyName" placeholder="Enter Name" oninput="updateSignatures()">
+                    </div>
+                    <div class="form-group">
+                        <label data-ar="العنوان" data-en="Address">Address</label>
+                        <input type="text" class="form-control" id="custAddress" placeholder="Address">
+                    </div>
+                    <div class="form-group">
+                        <label data-ar="الهاتف" data-en="Phone">Phone</label>
+                        <input type="text" class="form-control" id="custPhone" placeholder="Phone">
+                    </div>
+                    <div class="form-group">
+                        <label data-ar="الإيميل" data-en="Email">Email</label>
+                        <input type="email" class="form-control" id="custEmail" placeholder="Email">
+                    </div>
+                    <div class="form-group">
+                        <label data-ar="الرقم الضريبي" data-en="Tax Number">Tax Number</label>
+                        <input type="text" class="form-control" id="custTaxNum" placeholder="Tax Number">
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="quotation-table">
+                        <thead>
+                            <tr>
+                                <th class="col-num" data-ar="م" data-en="NO" style="width: 50px;">NO</th>
+                                <th data-ar="الصنف" data-en="ITEM" style="width: 100%;">ITEM</th>
+                                <th data-ar="الموديل" data-en="MODEL" style="width: 100%;">MODEL</th>
+                                <th data-ar="الكمية" data-en="QTY" style="width: 70px;">QTY</th>
+                                <th data-ar="السعر" data-en="PRICE USD" style="width: 100px;">PRICE USD</th>
+                                <th data-ar="الضريبة %" data-en="TAX %" style="width: 80px;">TAX %</th>
+                                <th data-ar="الإجمالي" data-en="AMOUNT USD" style="width: 110px;">AMOUNT USD</th>
+                                <th data-ar="الضمان" data-en="WARRANTY" style="width: 50%;">WARRANTY</th>
+                                <th data-ar="المنشأ" data-en="ORIGIN" style="width: 50%;">ORIGIN</th>
+                                <th data-ar="ملاحظات" data-en="NOTES" style="width: 50%;">NOTES</th>
+                                <th class="col-action print-hide" data-ar="حذف" data-en="ACTION" style="width: 60px;">ACTION</th>
+                            </tr>
+                        </thead>
+                        <tbody id="quoteBody"></tbody>
+                    </table>
+                </div>
+
+                <button class="btn btn-primary mt-4 print-hide" onclick="addRow()"
+                        data-ar="+ إضافة صف" data-en="+ Add New Row">+ Add New Row</button>
+
+                <!-- Live totals (screen only) -->
+                <div class="totals-panel print-hide" id="totalsPanel">
+                    <div class="totals-box">
+                        <div class="total-row">
+                            <span class="label" data-ar="الإجمالي قبل الضريبة" data-en="Subtotal">Subtotal</span>
+                            <span class="value" id="subtotalDisplay">0.00 USD</span>
+                        </div>
+                        <div class="total-row">
+                            <span class="label" data-ar="إجمالي الضريبة" data-en="Total Tax">Total Tax</span>
+                            <span class="value" id="totalTaxDisplay">0.00 USD</span>
+                        </div>
+                        <div class="total-row grand">
+                            <span class="label" data-ar="المجموع الكلي" data-en="Grand Total">Grand Total</span>
+                            <span class="value" id="grandTotalDisplay">0.00 USD</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="signatures">
+                    <div class="signature-box">
+                        <div class="party-name-display" id="firstPartyDisplay"
+                             data-default-ar="شركة كورتيسكا للإلكترونيات"
+                             data-default-en="Cortexa Electronics LLC">Cortexa Electronics LLC</div>
+                        <input type="text" class="form-control mb-3 print-hide" id="firstPartyManager"
+                               placeholder="Manager Name / اسم المسؤول" style="text-align: center;">
+                        <div class="signature-preview" id="firstPartySigPreview">No Signature</div>
+                        <div class="signature-actions print-hide">
+                            <label class="btn btn-light" data-ar="رفع" data-en="Upload">Upload
+                                <input type="file" class="hidden" accept="image/*" onchange="uploadSig(event, 'first')">
+                            </label>
+                            <button class="btn btn-light" onclick="openSigModal('first')" data-ar="رسم" data-en="Draw">Draw</button>
+                            <button class="btn btn-light" onclick="downloadSig('first')" data-ar="تحميل" data-en="Download">Download</button>
+                            <button class="btn btn-danger" onclick="clearSig('first')" data-ar="حذف" data-en="Clear">Clear</button>
+                        </div>
+                        <div class="signature-line" data-ar="التوقيع" data-en="Signature">Signature</div>
+                    </div>
+                    <div class="signature-box">
+                        <div class="party-name-display" id="secondPartyDisplay">Customer</div>
+                        <div class="signature-preview" id="secondPartySigPreview" style="margin-top: 42px;">No Signature</div>
+                        <div class="signature-actions print-hide" style="margin-top: 52px;">
+                            <label class="btn btn-light" data-ar="رفع" data-en="Upload">Upload
+                                <input type="file" class="hidden" accept="image/*" onchange="uploadSig(event, 'second')">
+                            </label>
+                            <button class="btn btn-light" onclick="openSigModal('second')" data-ar="رسم" data-en="Draw">Draw</button>
+                            <button class="btn btn-light" onclick="downloadSig('second')" data-ar="تحميل" data-en="Download">Download</button>
+                            <button class="btn btn-danger" onclick="clearSig('second')" data-ar="حذف" data-en="Clear">Clear</button>
+                        </div>
+                        <div class="signature-line" data-ar="التوقيع" data-en="Signature">Signature</div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="saveQuote()" data-ar="حفظ وسجل" data-en="Save & Record">Save &amp; Record</button>
+                    <button class="btn btn-accent" onclick="printDocument()" data-ar="طباعة" data-en="Print Document">Print Document</button>
+                    <button class="btn btn-light" onclick="exportPDF()" data-ar="PDF تحويل لـ" data-en="Export to PDF">Export to PDF</button>
+                    <button class="btn btn-light" onclick="exportExcel()" data-ar="Excel تحويل لـ" data-en="Export to Excel">Export to Excel</button>
+                    <button class="btn btn-light" onclick="document.getElementById('importFile').click()"
+                            data-ar="استيراد ملف" data-en="Import from Excel">Import from Excel</button>
+                    <input type="file" id="importFile" class="hidden" accept=".csv,.xlsx" onchange="importFile(event)">
+                    <button class="btn btn-success" onclick="sendWhatsApp()" data-ar="إرسال عبر واتساب" data-en="Send via WhatsApp">Send via WhatsApp</button>
+                    <button class="btn btn-info" onclick="sendEmail()" data-ar="إرسال عبر إيميل" data-en="Send via Email">Send via Email</button>
+                </div>
+            </div>
+
+            <!-- History Section (Hidden in Print) -->
+            <div class="history-section">
+                <h4 class="mb-3 text-center" id="historyTitle" data-ar="سجل الفواتير المحفوظة" data-en="Saved Invoices History">Saved Invoices History</h4>
+                <div class="history-search mb-3">
+                    <input type="text" id="searchInput" oninput="loadQuotes()" placeholder="Search by Customer Name, ID, or Date..."
+                           data-ar-ph="ابحث باسم الزبون، رقم الفاتورة، أو التاريخ...">
+                </div>
+                <div id="savedQuotesList"></div>
+
+                <div class="text-center mt-5">
+                    <button class="btn btn-danger" onclick="backupData()" data-ar="تنزيل نسخة احتياطية (ZIP)" data-en="Download Backup Archive (ZIP)">Download Backup Archive (ZIP)</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar: Reports -->
+        <aside class="sidebar-reports">
+            <div class="sidebar-card">
+                <h4 data-ar="التقارير والسجلات" data-en="Reports & Records">Reports &amp; Records</h4>
+                <button class="report-item" onclick="filterReport('all')" data-ar="عرض كل السجلات" data-en="All Records">All Records</button>
+                <button class="report-item" onclick="filterReport('sales')" data-ar="فواتير المبيعات" data-en="Sales Invoices">Sales Invoices</button>
+                <button class="report-item" onclick="filterReport('purchase')" data-ar="فواتير الشراء" data-en="Purchase Invoices">Purchase Invoices</button>
+                <button class="report-item" onclick="filterReport('quotation')" data-ar="عروض الأسعار" data-en="Quotations">Quotations</button>
+            </div>
+            <div class="sidebar-card">
+                <h4 data-ar="تقارير شهرية / سنوية" data-en="Monthly / Yearly Reports">Monthly / Yearly Reports</h4>
+                <button class="report-item" onclick="filterReport('monthly_sales')" data-ar="المبيعات الشهرية" data-en="Monthly Sales">Monthly Sales</button>
+                <button class="report-item" onclick="filterReport('yearly_sales')" data-ar="المبيعات السنوية" data-en="Yearly Sales">Yearly Sales</button>
+                <button class="report-item" onclick="filterReport('monthly_purchase')" data-ar="الشراء الشهري" data-en="Monthly Purchases">Monthly Purchases</button>
+            </div>
+            <div class="sidebar-card">
+                <h4 data-ar="المتعاملون" data-en="Contacts">Contacts</h4>
+                <button class="report-item" onclick="filterReport('companies')" data-ar="الشركات" data-en="Companies">Companies</button>
+                <button class="report-item" onclick="filterReport('customers')" data-ar="الزبائن" data-en="Customers">Customers</button>
+                <button class="report-item" onclick="filterReport('suppliers')" data-ar="الموردون" data-en="Suppliers">Suppliers</button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- PRINT SHADOW (built dynamically before printing) -->
+    <div id="printShadow" aria-hidden="true"></div>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <span><i>✉</i> <a href="mailto:mustafa@outternet.com.tr">mustafa@outternet.com.tr</a></span>
+            <span><i>●</i> <a href="https://wa.me/963964480001" target="_blank" style="direction: ltr; display: inline-block;">+963964480001</a></span>
+            <span><i>◆</i> <a href="https://www.cortexa-electronics.com" target="_blank">www.cortexa-electronics.com</a></span>
+        </div>
+    </footer>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+    'use strict';
+    (function() {
+        // ==================== STATE ====================
+        const API_BASE = 'api/';                       // relative to the deployed app root
+        // Backend is the source of truth for credentials. The constants below are
+        // only used as form placeholders so the manager sees what to type.
+        const MANAGER_EMAIL = "admin@cortexa-electronics.com";
+        const MANAGER_PASSWORD = "Cortexa@2024";
+        let currentQuoteId = null;
+        let currentDocType = 'quotation';
+        let currentLang = 'en';
+        let currentFilter = 'all';
+
+        // In-memory caches (mirror what localStorage used to hold)
+        let quotesCache = [];          // array of quote headers
+        let contactsCache = { companies: [], customers: [], suppliers: [] };
+
+        // ==================== API LAYER ====================
+        async function api(path, options = {}) {
+            const opts = Object.assign({
+                method: 'GET',
+                credentials: 'same-origin',
+                headers: { 'Accept': 'application/json' },
+            }, options);
+            if (opts.body && typeof opts.body !== 'string') {
+                opts.headers['Content-Type'] = 'application/json';
+                opts.body = JSON.stringify(opts.body);
+            }
+            let res;
+            try {
+                res = await fetch(API_BASE + path, opts);
+            } catch (e) {
+                throw new Error('Network error — is the server reachable?');
+            }
+            let json = null;
+            try { json = await res.json(); } catch (e) { /* non-JSON response */ }
+            if (!res.ok || !json || json.ok === false) {
+                const msg = (json && json.error) ? json.error : ('HTTP ' + res.status);
+                throw new Error(msg);
+            }
+            return json.data;
+        }
+        const apiAuth    = (action, body) => api('auth.php?action=' + action,    { method: body ? 'POST' : 'GET',  body: body || undefined });
+        const apiQuotes  = (action, body) => api('quotes.php?action=' + action, { method: body ? 'POST' : 'GET',  body: body || undefined, qs: action === 'delete' ? (body && body.id ? body.id : '') : '' });
+        const apiContacts= (action, body) => api('contacts.php?action=' + action,{ method: body ? 'POST' : 'GET',  body: body || undefined });
+
+        // Refresh helpers — pull authoritative data from the server
+        async function refreshQuotes() {
+            try { quotesCache = await apiQuotes('list') || []; }
+            catch (e) { toast(e.message, 'error'); quotesCache = []; }
+        }
+        async function refreshContacts() {
+            try { contactsCache = await apiContacts('list') || { companies: [], customers: [], suppliers: [] }; }
+            catch (e) { contactsCache = { companies: [], customers: [], suppliers: [] }; }
+        }
+        // Map the API's nested contacts response into the flat arrays the UI uses
+        function flatContacts() {
+            const c = contactsCache || {};
+            return {
+                companies:  (c.companies  || []).map(x => x.name),
+                customers:  (c.customers  || []).map(x => x.name),
+                suppliers:  (c.suppliers  || []).map(x => x.name),
+            };
+        }
+
+        // Signature pad state
+        let sigPadCtx = null;
+        let sigPadDrawing = false;
+        let sigPadStrokes = [];
+        let sigPadCurrentStroke = [];
+        let sigPadTargetParty = 'first';
+        let sigPadCanvas = null;
+
+        // ==================== UTILS ====================
+        function $(id) { return document.getElementById(id); }
+
+        function toArabicNumerals(str) {
+            if (currentLang !== 'ar' || str === null || str === undefined) return str;
+            return String(str).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+        }
+        function toEnglishNumerals(str) {
+            if (str === null || str === undefined) return '';
+            return String(str).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+        }
+        function fmtNum(n, decimals = 2) {
+            const v = Number(n) || 0;
+            const s = v.toFixed(decimals);
+            return currentLang === 'ar' ? toArabicNumerals(s) : s;
+        }
+        function fmtMoney(n) {
+            return fmtNum(n, 2) + ' USD';
+        }
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+        }
+        function getCellValue(cell) {
+            if (!cell) return '';
+            const ta = cell.querySelector('textarea');
+            if (ta) return ta.value;
+            const inp = cell.querySelector('input');
+            return inp ? inp.value : '';
+        }
+        function setCellValue(cell, value) {
+            if (!cell) return;
+            const ta = cell.querySelector('textarea');
+            if (ta) { ta.value = value || ''; autoResizeTextarea(ta); return; }
+            const inp = cell.querySelector('input');
+            if (inp) inp.value = value || '';
+        }
+        function isLikelyImageSrc(s) {
+            return typeof s === 'string' && (s.startsWith('data:image') || s.startsWith('http') || s.startsWith('blob:'));
+        }
+
+        // ==================== TOAST ====================
+        let toastTimer = null;
+        function toast(msg, type = '') {
+            const t = $('toast');
+            if (!t) return;
+            t.className = 'toast' + (type ? ' ' + type : '');
+            t.textContent = msg;
+            // force reflow so transition fires
+            void t.offsetWidth;
+            t.classList.add('show');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+        }
+
+        // ==================== LANG ====================
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+            applyLanguage(currentLang);
+            renumberRows();
+            updateLiveTime();
+            updateTotals();
+        }
+        function applyLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            $('langBtn').innerText = lang === 'en' ? 'AR' : 'EN';
+            document.querySelectorAll('[data-ar]').forEach(el => {
+                if (el.tagName === 'INPUT' && el.placeholder !== undefined) {
+                    // skip — placeholders handled separately
+                } else {
+                    el.innerText = el.getAttribute('data-' + lang);
+                }
+            });
+            const sI = $('searchInput');
+            if (sI) sI.placeholder = lang === 'ar' ? 'ابحث باسم الزبون، رقم الفاتورة، أو التاريخ...' : 'Search by Customer Name, ID, or Date...';
+            const firstEl = $('firstPartyDisplay');
+            const mgr = $('firstPartyManager');
+            if (firstEl && (!mgr || !mgr.dataset.customName)) {
+                firstEl.innerText = lang === 'ar' ? 'شركة كورتيسكا للإلكترونيات' : 'Cortexa Electronics LLC';
+            }
+            updateSignatures();
+            loadQuotes();
+            updateTotals();
+        }
+
+        // ==================== AUTH ====================
+        function showAuth() {
+            $('authView').classList.remove('hidden');
+            $('dashboardView').classList.add('hidden');
+            $('masthead').classList.add('hidden');
+        }
+        async function showDashboard() {
+            $('authView').classList.add('hidden');
+            $('dashboardView').classList.remove('hidden');
+            $('masthead').classList.remove('hidden');
+            updateLiveTime();
+            generateNewInvoiceId();
+            // Pull authoritative data from the server (DB is seeded by schema.sql)
+            await Promise.all([refreshQuotes(), refreshContacts()]);
+            loadQuotes();
+            buildPrintShadow();
+        }
+        // Backwards-compat: older code paths still call seedMockData() — no-op now
+        function seedMockData() { /* DB seeding handled by schema.sql */ }
+        async function login() {
+            const email = $('email').value.trim();
+            const password = $('password').value;
+            $('loginError').innerText = '';
+            try {
+                await apiAuth('login', { email: email, password: password });
+                await showDashboard();
+            } catch (e) {
+                $('loginError').innerText = currentLang === 'ar' ? "بريد إلكتروني أو كلمة مرور غير صحيحة!" : (e.message || "Invalid email or password!");
+            }
+        }
+        async function logout() {
+            try { await apiAuth('logout'); } catch (e) { /* even on error, fall through */ }
+            showAuth();
+        }
+
+        // ==================== DATE / TIME ====================
+        function formatDate(date) {
+            const y = date.getFullYear();
+            const m = String(date.getMonth() + 1).padStart(2, '0');
+            const d = String(date.getDate()).padStart(2, '0');
+            return `${y}/${m}/${d}`;
+        }
+        function formatDisplayDate(dateInput) {
+            if (!dateInput) return '--';
+            const date = (dateInput instanceof Date) ? dateInput : new Date(dateInput);
+            if (isNaN(date.getTime())) return String(dateInput);
+            const opts = { year: 'numeric', month: 'long', day: 'numeric' };
+            const locale = currentLang === 'ar' ? 'ar-EG' : 'en-US';
+            return date.toLocaleDateString(locale, opts);
+        }
+        function updateLiveTime() {
+            $('recordTimestamp').innerText = formatDisplayDate(new Date());
+        }
+
+        // ==================== INVOICE TYPE / ID ====================
+        function setInvoiceType(type, btn) {
+            currentDocType = type;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            const titleEl = $('docTitle');
+            if (type === 'purchase') titleEl.innerText = currentLang === 'ar' ? 'فاتورة شراء' : 'Purchase Invoice';
+            else if (type === 'sales') titleEl.innerText = currentLang === 'ar' ? 'فاتورة مبيع' : 'Sales Invoice';
+            else titleEl.innerText = currentLang === 'ar' ? 'عرض سعر فني ومالي' : 'Financial & Technical Quotation';
+            generateNewInvoiceId();
+        }
+        function generateNewInvoiceId() {
+            const prefix = currentDocType.toUpperCase().slice(0, 3);
+            currentQuoteId = `${prefix}-${Date.now().toString().slice(-6)}`;
+            $('quoteIdDisplay').value = toArabicNumerals('#' + currentQuoteId);
+        }
+        function updateSignatures() {
+            const name = $('secondPartyName').value;
+            $('secondPartyDisplay').innerText = name || (currentLang === 'ar' ? 'اسم الزبون' : 'Customer Name');
+        }
+
+        // ==================== TABLE OPS ====================
+        function renumberRows() {
+            const rows = $('quoteBody').rows;
+            for (let i = 0; i < rows.length; i++) {
+                const inp = rows[i].cells[0].querySelector('input');
+                if (inp) inp.value = toArabicNumerals(i + 1);
+            }
+        }
+        function autoResizeTextarea(textarea) {
+            if (!textarea) return;
+            // Reset so scrollHeight reflects the real content height
+            textarea.style.height = 'auto';
+            // Tiny buffer (+2) absorbs sub-pixel rounding from line-height
+            const newHeight = Math.max(38, textarea.scrollHeight + 2);
+            textarea.style.height = newHeight + 'px';
+        }
+        function autoResizeAllTextareas() {
+            document.querySelectorAll('table.quotation-table textarea').forEach(autoResizeTextarea);
+        }
+        function addRow() {
+            const tbody = $('quoteBody');
+            const rowCount = tbody.rows.length + 1;
+            const row = tbody.insertRow();
+            row.innerHTML = `
+                <td><input type="text" value="${rowCount}" readonly></td>
+                <td><textarea rows="1" oninput="autoResizeTextarea(this)"></textarea></td>
+                <td><textarea rows="1" oninput="autoResizeTextarea(this)"></textarea></td>
+                <td><input type="text" class="qty" value="1" oninput="calculateAmount(this)"></td>
+                <td><input type="text" class="price" value="0" oninput="calculateAmount(this)"></td>
+                <td><input type="text" class="tax" value="0" oninput="calculateAmount(this)"></td>
+                <td><input type="text" class="amount" value="0" readonly></td>
+                <td><textarea rows="1" oninput="autoResizeTextarea(this)"></textarea></td>
+                <td><textarea rows="1" oninput="autoResizeTextarea(this)"></textarea></td>
+                <td><textarea rows="1" oninput="autoResizeTextarea(this)"></textarea></td>
+                <td class="print-hide"><button class="btn-danger" onclick="removeRow(this)">X</button></td>
+            `;
+            // Size the freshly-created textareas to their (empty) content height
+            row.querySelectorAll('textarea').forEach(autoResizeTextarea);
+        }
+        function removeRow(button) {
+            const row = button.closest('tr');
+            if (!row) return;
+            const tbody = $('quoteBody');
+            if (tbody.rows.length <= 1) {
+                toast(currentLang === 'ar' ? 'لا يمكن حذف الصف الأخير' : 'Cannot remove the last row', 'warn');
+                return;
+            }
+            row.remove();
+            renumberRows();
+            updateTotals();
+        }
+        function calculateAmount(input) {
+            const row = input.closest('tr');
+            if (!row) return;
+            const q = parseFloat(toEnglishNumerals(row.querySelector('.qty').value)) || 0;
+            const p = parseFloat(toEnglishNumerals(row.querySelector('.price').value)) || 0;
+            const t = parseFloat(toEnglishNumerals(row.querySelector('.tax').value)) || 0;
+            const base = q * p;
+            const total = base + base * (t / 100);
+            row.querySelector('.amount').value = toArabicNumerals(total.toFixed(2));
+            updateTotals();
+        }
+        function updateTotals() {
+            let subtotal = 0, totalTax = 0;
+            const rows = $('quoteBody').rows;
+            for (let i = 0; i < rows.length; i++) {
+                const q = parseFloat(toEnglishNumerals(rows[i].querySelector('.qty').value)) || 0;
+                const p = parseFloat(toEnglishNumerals(rows[i].querySelector('.price').value)) || 0;
+                const t = parseFloat(toEnglishNumerals(rows[i].querySelector('.tax').value)) || 0;
+                const base = q * p;
+                subtotal += base;
+                totalTax += base * (t / 100);
+            }
+            const grand = subtotal + totalTax;
+            $('subtotalDisplay').innerText = fmtMoney(subtotal);
+            $('totalTaxDisplay').innerText = fmtMoney(totalTax);
+            $('grandTotalDisplay').innerText = fmtMoney(grand);
+        }
+        function getTableData() {
+            const data = [];
+            const rows = $('quoteBody').rows;
+            for (let i = 0; i < rows.length; i++) {
+                const c = rows[i].cells;
+                data.push({
+                    no: toEnglishNumerals(getCellValue(c[0])),
+                    item: getCellValue(c[1]),
+                    model: getCellValue(c[2]),
+                    qty: toEnglishNumerals(getCellValue(c[3])),
+                    price: toEnglishNumerals(getCellValue(c[4])),
+                    tax: toEnglishNumerals(getCellValue(c[5])),
+                    amount: toEnglishNumerals(getCellValue(c[6])),
+                    warranty: getCellValue(c[7]),
+                    origin: getCellValue(c[8]),
+                    notes: getCellValue(c[9])
+                });
+            }
+            return data;
+        }
+        function getPreviewImageData(previewId) {
+            const preview = $(previewId);
+            if (!preview) return null;
+            const img = preview.querySelector('img');
+            if (img && img.src && isLikelyImageSrc(img.src)) return img.src;
+            const canvas = preview.querySelector('canvas');
+            if (canvas) try { return canvas.toDataURL('image/png'); } catch (e) { return null; }
+            return null;
+        }
+        function setPreviewFromData(previewId, dataUrl) {
+            const preview = $(previewId);
+            if (!preview) return;
+            if (dataUrl && isLikelyImageSrc(dataUrl)) {
+                preview.innerHTML = '<img src="' + dataUrl + '" alt="Signature">';
+            } else {
+                preview.innerText = 'No Signature';
+            }
+        }
+
+        // ==================== SAVE / LOAD ====================
+        async function saveQuote() {
+            const items = getTableData();
+            if (items.length === 0 || (items.length === 1 && !items[0].item && !items[0].model)) {
+                toast(currentLang === 'ar' ? 'الرجاء إضافة بند واحد على الأقل' : 'Please add at least one item', 'warn');
+                return;
+            }
+            const timestamp = formatDate(new Date());
+            const firstPartyName = "Cortexa Electronics";
+            const managerName = $('firstPartyManager').value;
+            const firstPartySig = getPreviewImageData('firstPartySigPreview');
+            const secondParty = $('secondPartyName').value;
+            const secondPartyDetails = {
+                name: secondParty,
+                address: $('custAddress').value,
+                phone: $('custPhone').value,
+                email: $('custEmail').value,
+                taxNum: $('custTaxNum').value,
+                signature: getPreviewImageData('secondPartySigPreview')
+            };
+
+            const quoteData = {
+                id: currentQuoteId, type: currentDocType, firstParty: firstPartyName,
+                managerName: managerName, firstPartySig: firstPartySig,
+                secondParty: secondParty, secondPartyDetails: secondPartyDetails,
+                items: items, timestamp: timestamp
+            };
+            try {
+                const res = await apiQuotes('save', quoteData);
+                if (res && res.id) currentQuoteId = res.id;
+                await refreshQuotes();
+                currentFilter = 'all';
+                loadQuotes();
+                toast(currentLang === 'ar' ? 'تم حفظ الفاتورة بنجاح!' : 'Invoice saved successfully!', 'success');
+            } catch (e) {
+                toast((currentLang === 'ar' ? 'فشل الحفظ: ' : 'Save failed: ') + e.message, 'error');
+            }
+        }
+        function loadQuotes() {
+            // Render synchronously from the in-memory cache; refreshQuotes() keeps it current
+            const quotes = quotesCache || [];
+            const contacts = flatContacts();
+            const list = $('savedQuotesList');
+            const searchTerm = (($('searchInput') && $('searchInput').value) || '').toLowerCase();
+            const historyTitle = $('historyTitle');
+            list.innerHTML = '';
+
+            let dataToShow = [];
+            if (currentFilter === 'companies') {
+                historyTitle.innerText = currentLang === 'ar' ? 'الشركات المتعامل معها' : 'Companies';
+                dataToShow = contacts.companies.map(name => ({ name, type: 'company' }));
+            } else if (currentFilter === 'customers') {
+                historyTitle.innerText = currentLang === 'ar' ? 'الزبائن' : 'Customers';
+                dataToShow = contacts.customers.map(name => ({ name, type: 'customer' }));
+            } else if (currentFilter === 'suppliers') {
+                historyTitle.innerText = currentLang === 'ar' ? 'الموردون' : 'Suppliers';
+                dataToShow = contacts.suppliers.map(name => ({ name, type: 'supplier' }));
+            } else {
+                // Filter-specific title
+                const filterTitles = {
+                    all:              { ar: 'سجل الفواتير المحفوظة', en: 'Saved Invoices History' },
+                    sales:            { ar: 'فواتير المبيعات',       en: 'Sales Invoices' },
+                    purchase:         { ar: 'فواتير الشراء',         en: 'Purchase Invoices' },
+                    quotation:        { ar: 'عروض الأسعار',          en: 'Quotations' },
+                    monthly_sales:    { ar: 'المبيعات الشهرية',      en: 'Monthly Sales' },
+                    yearly_sales:     { ar: 'المبيعات السنوية',      en: 'Yearly Sales' },
+                    monthly_purchase: { ar: 'الشراء الشهري',         en: 'Monthly Purchases' }
+                };
+                const ft = filterTitles[currentFilter] || filterTitles.all;
+                historyTitle.innerText = currentLang === 'ar' ? ft.ar : ft.en;
+                let filtered = quotes;
+                const now = new Date();
+                if (currentFilter === 'sales' || currentFilter === 'purchase' || currentFilter === 'quotation') {
+                    filtered = quotes.filter(q => q.type === currentFilter);
+                } else if (currentFilter === 'monthly_sales') {
+                    filtered = quotes.filter(q => q.type === 'sales' && new Date(q.timestamp).getMonth() === now.getMonth() && new Date(q.timestamp).getFullYear() === now.getFullYear());
+                } else if (currentFilter === 'yearly_sales') {
+                    filtered = quotes.filter(q => q.type === 'sales' && new Date(q.timestamp).getFullYear() === now.getFullYear());
+                } else if (currentFilter === 'monthly_purchase') {
+                    filtered = quotes.filter(q => q.type === 'purchase' && new Date(q.timestamp).getMonth() === now.getMonth() && new Date(q.timestamp).getFullYear() === now.getFullYear());
+                }
+                if (searchTerm) {
+                    filtered = filtered.filter(q =>
+                        (q.id || '').toLowerCase().includes(searchTerm) ||
+                        (q.secondParty || '').toLowerCase().includes(searchTerm) ||
+                        (q.timestamp || '').includes(searchTerm)
+                    );
+                }
+                dataToShow = filtered.map(q => ({
+                    name: q.secondParty, type: q.type, id: q.id,
+                    date: formatDisplayDate(q.timestamp), isQuote: true,
+                    _ts: q.timestamp || ''
+                })).sort((a, b) => (b._ts || '').localeCompare(a._ts || ''));
+            }
+
+            if (dataToShow.length === 0) {
+                list.innerHTML = '<p style="text-align: center; color: var(--gray-600); padding: 20px;">No records found.</p>';
+                return;
+            }
+            dataToShow.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'quote-list-item';
+                if (item.isQuote) {
+                    div.innerHTML = `
+                        <div class="quote-info">
+                            <strong>${escapeHtml(item.name || 'N/A')}</strong><br>
+                            <small style="color: var(--gray-600);">ID: ${escapeHtml(item.id)} | Date: ${escapeHtml(item.date)} | Type: ${escapeHtml(item.type)}</small>
+                        </div>
+                        <div class="quote-actions">
+                            <button class="btn btn-primary btn-sm" onclick="loadQuote('${escapeHtml(item.id)}')">Load</button>
+                            <button class="btn btn-danger btn-xs" onclick="deleteQuote('${escapeHtml(item.id)}')">Delete</button>
+                        </div>
+                    `;
+                } else {
+                    div.innerHTML = `<div class="quote-info"><strong>${escapeHtml(item.name)}</strong><br><small style="color: var(--gray-600);">Category: ${escapeHtml(item.type)}</small></div>`;
+                }
+                list.appendChild(div);
+            });
+        }
+        function filterReport(type) {
+            currentFilter = type;
+            const si = $('searchInput'); if (si) si.value = '';
+            loadQuotes();
+        }
+        async function loadQuote(id) {
+            try {
+                const quote = await apiQuotes('get', { id: id });
+                if (!quote) return;
+                currentQuoteId = quote.id;
+                currentDocType = quote.type;
+                // update active tab
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                const tabMap = { quotation: 0, purchase: 1, sales: 2 };
+                const tabs = document.querySelectorAll('.tab-btn');
+                if (tabMap[quote.type] !== undefined && tabs[tabMap[quote.type]]) tabs[tabMap[quote.type]].classList.add('active');
+                // title
+                const titleEl = $('docTitle');
+                if (quote.type === 'purchase') titleEl.innerText = currentLang === 'ar' ? 'فاتورة شراء' : 'Purchase Invoice';
+                else if (quote.type === 'sales') titleEl.innerText = currentLang === 'ar' ? 'فاتورة مبيع' : 'Sales Invoice';
+                else titleEl.innerText = currentLang === 'ar' ? 'عرض سعر فني ومالي' : 'Financial & Technical Quotation';
+
+                $('secondPartyName').value = quote.secondParty || '';
+                const d = quote.secondPartyDetails || {};
+                $('custAddress').value = d.address || '';
+                $('custPhone').value   = d.phone   || '';
+                $('custEmail').value   = d.email   || '';
+                $('custTaxNum').value  = d.taxNum  || '';
+                $('firstPartyManager').value = quote.managerName || '';
+                setPreviewFromData('firstPartySigPreview', quote.firstPartySig);
+                setPreviewFromData('secondPartySigPreview', d.signature);
+                updateSignatures();
+                $('quoteIdDisplay').value = toArabicNumerals('#' + quote.id);
+                $('recordTimestamp').innerText = formatDisplayDate(quote.timestamp);
+                const tbody = $('quoteBody');
+                while (tbody.firstChild) tbody.removeChild(tbody.firstChild);
+                const items = quote.items || [];
+                if (items.length === 0) { addRow(); }
+                else {
+                    items.forEach(item => {
+                        addRow();
+                        const row = tbody.rows[tbody.rows.length - 1];
+                        setCellValue(row.cells[0], toArabicNumerals(item.no));
+                        setCellValue(row.cells[1], item.item);
+                        setCellValue(row.cells[2], item.model);
+                        setCellValue(row.cells[3], toArabicNumerals(item.qty));
+                        setCellValue(row.cells[4], toArabicNumerals(item.price));
+                        setCellValue(row.cells[5], toArabicNumerals(item.tax));
+                        setCellValue(row.cells[6], toArabicNumerals(item.amount));
+                        setCellValue(row.cells[7], item.warranty);
+                        setCellValue(row.cells[8], item.origin);
+                        setCellValue(row.cells[9], item.notes);
+                    });
+                }
+                updateTotals();
+                buildPrintShadow();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } catch (e) {
+                toast((currentLang === 'ar' ? 'فشل التحميل: ' : 'Load failed: ') + e.message, 'error');
+            }
+        }
+        async function deleteQuote(id) {
+            if (!confirm(currentLang === 'ar' ? 'هل تريد حذف هذه الفاتورة؟' : 'Delete this invoice?')) return;
+            try {
+                await apiQuotes('delete', { id: id });
+                await refreshQuotes();
+                loadQuotes();
+                toast(currentLang === 'ar' ? 'تم الحذف' : 'Deleted', 'success');
+            } catch (e) {
+                toast((currentLang === 'ar' ? 'فشل الحذف: ' : 'Delete failed: ') + e.message, 'error');
+            }
+        }
+        window.deleteQuote = deleteQuote;
+
+        // ==================== SIGNATURES ====================
+        function uploadSig(event, party) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const previewId = party === 'first' ? 'firstPartySigPreview' : 'secondPartySigPreview';
+                setPreviewFromData(previewId, e.target.result);
+                buildPrintShadow();
+            };
+            reader.readAsDataURL(file);
+            // reset value so same file can be selected again
+            event.target.value = '';
+        }
+        function setupSigPad() {
+            sigPadCanvas = $('sigPadCanvas');
+            if (!sigPadCanvas) return;
+            sigPadCtx = sigPadCanvas.getContext('2d');
+            resizeSigPad();
+            window.addEventListener('resize', resizeSigPad);
+
+            sigPadCanvas.addEventListener('mousedown', startSigStroke);
+            sigPadCanvas.addEventListener('mousemove', drawSigStroke);
+            sigPadCanvas.addEventListener('mouseup', endSigStroke);
+            sigPadCanvas.addEventListener('mouseleave', endSigStroke);
+            sigPadCanvas.addEventListener('touchstart', handleSigTouch, { passive: false });
+            sigPadCanvas.addEventListener('touchmove', handleSigTouch, { passive: false });
+            sigPadCanvas.addEventListener('touchend', endSigStroke);
+        }
+        function resizeSigPad() {
+            if (!sigPadCanvas) return;
+            const wrap = sigPadCanvas.parentElement;
+            const rect = wrap.getBoundingClientRect();
+            if (rect.width === 0) return;
+            const hadStrokes = sigPadStrokes.length > 0;
+            sigPadCanvas.width = rect.width * 2;
+            sigPadCanvas.height = 200 * 2;
+            sigPadCanvas.style.width = rect.width + 'px';
+            sigPadCanvas.style.height = '200px';
+            sigPadCtx.setTransform(1, 0, 0, 1, 0, 0);
+            sigPadCtx.scale(2, 2);
+            sigPadCtx.lineWidth = 2.2;
+            sigPadCtx.lineCap = 'round';
+            sigPadCtx.lineJoin = 'round';
+            sigPadCtx.strokeStyle = '#0A1F14';
+            sigPadCtx.fillStyle = '#ffffff';
+            sigPadCtx.fillRect(0, 0, rect.width, 200);
+            if (hadStrokes) redrawSigPad();
+        }
+        function getSigPos(e) {
+            const rect = sigPadCanvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return { x: (clientX - rect.left), y: (clientY - rect.top) };
+        }
+        function startSigStroke(e) {
+            e.preventDefault();
+            sigPadDrawing = true;
+            sigPadCurrentStroke = [getSigPos(e)];
+            sigPadCtx.beginPath();
+            sigPadCtx.moveTo(sigPadCurrentStroke[0].x, sigPadCurrentStroke[0].y);
+        }
+        function drawSigStroke(e) {
+            if (!sigPadDrawing) return;
+            e.preventDefault();
+            const pos = getSigPos(e);
+            sigPadCurrentStroke.push(pos);
+            sigPadCtx.lineTo(pos.x, pos.y);
+            sigPadCtx.stroke();
+        }
+        function endSigStroke() {
+            if (!sigPadDrawing) return;
+            sigPadDrawing = false;
+            if (sigPadCurrentStroke.length > 1) sigPadStrokes.push(sigPadCurrentStroke);
+            sigPadCurrentStroke = [];
+        }
+        function handleSigTouch(e) {
+            e.preventDefault();
+            const touch = e.touches[0];
+            if (!touch) return;
+            const mouseEvent = new MouseEvent(
+                e.type === 'touchstart' ? 'mousedown' : 'mousemove',
+                { clientX: touch.clientX, clientY: touch.clientY }
+            );
+            if (e.type === 'touchstart') startSigStroke(mouseEvent);
+            else drawSigStroke(mouseEvent);
+        }
+        function redrawSigPad() {
+            if (!sigPadCtx) return;
+            const rect = sigPadCanvas.getBoundingClientRect();
+            sigPadCtx.fillStyle = '#ffffff';
+            sigPadCtx.fillRect(0, 0, rect.width, 200);
+            sigPadCtx.strokeStyle = '#0A1F14';
+            sigPadCtx.lineWidth = 2.2;
+            sigPadCtx.lineCap = 'round';
+            sigPadCtx.lineJoin = 'round';
+            sigPadStrokes.forEach(stroke => {
+                if (stroke.length < 2) return;
+                sigPadCtx.beginPath();
+                sigPadCtx.moveTo(stroke[0].x, stroke[0].y);
+                for (let i = 1; i < stroke.length; i++) sigPadCtx.lineTo(stroke[i].x, stroke[i].y);
+                sigPadCtx.stroke();
+            });
+        }
+        function clearSigPad() {
+            sigPadStrokes = [];
+            sigPadCurrentStroke = [];
+            if (!sigPadCtx || !sigPadCanvas) return;
+            const rect = sigPadCanvas.getBoundingClientRect();
+            sigPadCtx.fillStyle = '#ffffff';
+            sigPadCtx.fillRect(0, 0, rect.width, 200);
+        }
+        function undoSigStroke() {
+            if (sigPadStrokes.length === 0) return;
+            sigPadStrokes.pop();
+            redrawSigPad();
+        }
+        function openSigModal(party) {
+            sigPadTargetParty = party;
+            $('sigModal').classList.add('active');
+            requestAnimationFrame(() => setTimeout(() => { resizeSigPad(); clearSigPad(); }, 50));
+            $('sigSaveBtn').onclick = saveSigFromPad;
+        }
+        function closeSigModal() { $('sigModal').classList.remove('active'); }
+        function saveSigFromPad() {
+            if (sigPadStrokes.length === 0) {
+                toast(currentLang === 'ar' ? 'الرجاء رسم التوقيع أولاً' : 'Please draw a signature first', 'warn');
+                return;
+            }
+            const tempCanvas = document.createElement('canvas');
+            tempCanvas.width = 600; tempCanvas.height = 200;
+            const tempCtx = tempCanvas.getContext('2d');
+            tempCtx.fillStyle = '#ffffff';
+            tempCtx.fillRect(0, 0, 600, 200);
+            tempCtx.strokeStyle = '#0A1F14';
+            tempCtx.lineWidth = 3;
+            tempCtx.lineCap = 'round';
+            tempCtx.lineJoin = 'round';
+            const scaleX = 600 / sigPadCanvas.getBoundingClientRect().width;
+            const scaleY = 200 / 200;
+            sigPadStrokes.forEach(stroke => {
+                if (stroke.length < 2) return;
+                tempCtx.beginPath();
+                tempCtx.moveTo(stroke[0].x * scaleX, stroke[0].y * scaleY);
+                for (let i = 1; i < stroke.length; i++) tempCtx.lineTo(stroke[i].x * scaleX, stroke[i].y * scaleY);
+                tempCtx.stroke();
+            });
+            const dataUrl = tempCanvas.toDataURL('image/png');
+            const previewId = sigPadTargetParty === 'first' ? 'firstPartySigPreview' : 'secondPartySigPreview';
+            setPreviewFromData(previewId, dataUrl);
+            closeSigModal();
+            buildPrintShadow();
+        }
+        function downloadSig(party) {
+            const previewId = party === 'first' ? 'firstPartySigPreview' : 'secondPartySigPreview';
+            const dataUrl = getPreviewImageData(previewId);
+            if (!dataUrl) {
+                toast(currentLang === 'ar' ? 'لا يوجد توقيع للتحميل' : 'No signature to download', 'warn');
+                return;
+            }
+            const link = document.createElement('a');
+            link.href = dataUrl;
+            link.download = `signature_${party}_${Date.now()}.png`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+        function clearSig(party) {
+            const previewId = party === 'first' ? 'firstPartySigPreview' : 'secondPartySigPreview';
+            $(previewId).innerText = 'No Signature';
+            buildPrintShadow();
+        }
+
+        // ==================== PRINT — print-safe shadow layer ====================
+        function buildPrintShadow() {
+            try {
+                const shadow = $('printShadow');
+                if (!shadow) return;
+
+                // Snapshot data (English numerals only)
+                const items = getTableData();
+                const quoteId = currentQuoteId || '--';
+                const dateText = formatDisplayDate(new Date());
+                const types = {
+                    quotation: { ar: 'عرض سعر', en: 'Quotation' },
+                    purchase:  { ar: 'فاتورة شراء', en: 'Purchase Invoice' },
+                    sales:     { ar: 'فاتورة مبيع', en: 'Sales Invoice' }
+                };
+                const typeText = (types[currentDocType] || types.quotation)[currentLang] || 'Invoice';
+
+                const secondParty = $('secondPartyName').value || (currentLang === 'ar' ? 'اسم الزبون' : 'Customer');
+                const address = $('custAddress').value;
+                const phone = $('custPhone').value;
+                const email = $('custEmail').value;
+                const taxNum = $('custTaxNum').value;
+
+                const firstPartyName = $('firstPartyDisplay').innerText || 'Cortexa Electronics LLC';
+                const firstManager = $('firstPartyManager').value;
+                const firstSig = getPreviewImageData('firstPartySigPreview');
+                const secondSig = getPreviewImageData('secondPartySigPreview');
+
+                // Totals
+                let subtotal = 0, totalTax = 0;
+                items.forEach(it => {
+                    const q = parseFloat(it.qty) || 0;
+                    const p = parseFloat(it.price) || 0;
+                    const t = parseFloat(it.tax) || 0;
+                    const base = q * p;
+                    subtotal += base;
+                    totalTax += base * (t / 100);
+                });
+                const grand = subtotal + totalTax;
+
+                // Build HTML (no inputs/textareas — only text)
+                const headers = currentLang === 'ar'
+                    ? ['م', 'الصنف', 'الموديل', 'الكمية', 'السعر', 'الضريبة %', 'الإجمالي', 'الضمان', 'المنشأ', 'ملاحظات']
+                    : ['NO', 'ITEM', 'MODEL', 'QTY', 'PRICE', 'TAX %', 'AMOUNT', 'WARRANTY', 'ORIGIN', 'NOTES'];
+                let rowsHtml = '';
+                items.forEach((it, idx) => {
+                    const qty = it.qty || '';
+                    const price = it.price || '';
+                    const tax = it.tax || '';
+                    const amt = it.amount || '';
+                    rowsHtml += `<tr>
+                        <td class="num">${escapeHtml(idx + 1)}</td>
+                        <td class="t-item">${escapeHtml(it.item)}</td>
+                        <td class="t-item">${escapeHtml(it.model)}</td>
+                        <td class="num">${escapeHtml(qty)}</td>
+                        <td class="money">${escapeHtml(price)}</td>
+                        <td class="num">${escapeHtml(tax)}</td>
+                        <td class="money"><strong>${escapeHtml(amt)}</strong></td>
+                        <td class="t-notes">${escapeHtml(it.warranty)}</td>
+                        <td class="t-notes">${escapeHtml(it.origin)}</td>
+                        <td class="t-notes">${escapeHtml(it.notes)}</td>
+                    </tr>`;
+                });
+                if (items.length === 0) {
+                    rowsHtml = `<tr><td colspan="10" style="padding:18px;color:#777;">${currentLang === 'ar' ? 'لا توجد بنود' : 'No items'}</td></tr>`;
+                }
+
+                const totLblSub = currentLang === 'ar' ? 'الإجمالي قبل الضريبة' : 'Subtotal';
+                const totLblTax = currentLang === 'ar' ? 'إجمالي الضريبة' : 'Total Tax';
+                const totLblGr  = currentLang === 'ar' ? 'المجموع الكلي' : 'Grand Total';
+
+                const logoImg = 'assets/logo.png';
+
+                shadow.innerHTML = `
+                    <div class="p-header">
+                        <div class="p-logo">
+                            <img src="${logoImg}" alt="Cortexa"
+                                 onerror="this.onerror=null;this.outerHTML='<div style=&quot;font-size:22pt;font-weight:700;color:#1B4D3E;letter-spacing:2px;&quot;>CORTEXA</div><div style=&quot;font-size:9pt;color:#555;&quot;>ELECTRONICS LLC</div>'">
+                        </div>
+                        <div class="p-title">
+                            <h1>${escapeHtml(typeText)}</h1>
+                            <div class="p-sub">${currentLang === 'ar' ? 'شركة كورتيسكا للإلكترونيات' : 'Cortexa Electronics LLC'}</div>
+                        </div>
+                        <div class="p-meta">
+                            <div><strong>${currentLang === 'ar' ? 'رقم الفاتورة:' : 'Invoice ID:'}</strong> #${escapeHtml(quoteId)}</div>
+                            <div><strong>${currentLang === 'ar' ? 'التاريخ:' : 'Date:'}</strong> ${escapeHtml(dateText)}</div>
+                            <div><span class="p-badge">${escapeHtml(typeText)}</span></div>
+                        </div>
+                    </div>
+
+                    <div class="p-parties">
+                        <div class="p-party">
+                            <h3>${currentLang === 'ar' ? 'من' : 'From'}</h3>
+                            <div class="p-row"><strong>${escapeHtml(firstPartyName)}</strong></div>
+                            ${firstManager ? `<div class="p-row">${currentLang === 'ar' ? 'المسؤول:' : 'Manager:'} ${escapeHtml(firstManager)}</div>` : ''}
+                            <div class="p-row">${currentLang === 'ar' ? 'الهاتف:' : 'Phone:'} +963 964 480 001</div>
+                            <div class="p-row">${currentLang === 'ar' ? 'البريد:' : 'Email:'} mustafa@outternet.com.tr</div>
+                            <div class="p-row">www.cortexa-electronics.com</div>
+                        </div>
+                        <div class="p-party">
+                            <h3>${currentLang === 'ar' ? 'إلى' : 'To'}</h3>
+                            <div class="p-row"><strong>${escapeHtml(secondParty)}</strong></div>
+                            ${address ? `<div class="p-row">${currentLang === 'ar' ? 'العنوان:' : 'Address:'} ${escapeHtml(address)}</div>` : ''}
+                            ${phone ? `<div class="p-row">${currentLang === 'ar' ? 'الهاتف:' : 'Phone:'} ${escapeHtml(phone)}</div>` : ''}
+                            ${email ? `<div class="p-row">${currentLang === 'ar' ? 'البريد:' : 'Email:'} ${escapeHtml(email)}</div>` : ''}
+                            ${taxNum ? `<div class="p-row">${currentLang === 'ar' ? 'الرقم الضريبي:' : 'Tax No:'} ${escapeHtml(taxNum)}</div>` : ''}
+                        </div>
+                    </div>
+
+                    <table class="p-table">
+                        <thead><tr>${headers.map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>
+                        <tbody>${rowsHtml}</tbody>
+                    </table>
+
+                    <div class="p-totals">
+                        <div class="p-totals-box">
+                            <div class="p-tot-row"><span class="lbl">${escapeHtml(totLblSub)}</span><span class="val">${subtotal.toFixed(2)} USD</span></div>
+                            <div class="p-tot-row alt"><span class="lbl">${escapeHtml(totLblTax)}</span><span class="val">${totalTax.toFixed(2)} USD</span></div>
+                            <div class="p-tot-row grand"><span class="lbl">${escapeHtml(totLblGr)}</span><span class="val">${grand.toFixed(2)} USD</span></div>
+                        </div>
+                    </div>
+
+                    <div class="p-sigs">
+                        <div class="p-sig">
+                            <h4>${escapeHtml(firstPartyName)}</h4>
+                            ${firstManager ? `<div class="p-sig-name">${escapeHtml(firstManager)}</div>` : ''}
+                            <div class="p-sig-box">${firstSig ? `<img src="${firstSig}" alt="signature">` : `<span style="color:#999;font-size:9pt;">${currentLang === 'ar' ? 'لا يوجد توقيع' : 'No Signature'}</span>`}</div>
+                            <div class="p-sig-line">${currentLang === 'ar' ? 'التوقيع والختم' : 'Signature & Stamp'}</div>
+                        </div>
+                        <div class="p-sig">
+                            <h4>${escapeHtml(secondParty)}</h4>
+                            <div class="p-sig-name">&nbsp;</div>
+                            <div class="p-sig-box">${secondSig ? `<img src="${secondSig}" alt="signature">` : `<span style="color:#999;font-size:9pt;">${currentLang === 'ar' ? 'لا يوجد توقيع' : 'No Signature'}</span>`}</div>
+                            <div class="p-sig-line">${currentLang === 'ar' ? 'التوقيع والختم' : 'Signature & Stamp'}</div>
+                        </div>
+                    </div>
+                `;
+            } catch (err) {
+                console.error('buildPrintShadow error:', err);
+            }
+        }
+        function printDocument() {
+            updateLiveTime();
+            buildPrintShadow();
+            // small delay to ensure DOM is updated
+            setTimeout(() => { window.print(); }, 80);
+        }
+
+        // ==================== EXPORT ====================
+        function exportPDF() {
+            if (!window.jspdf || !window.jspdf.jsPDF) {
+                toast('jsPDF not loaded', 'error'); return;
+            }
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+            doc.setFontSize(18); doc.setTextColor(27, 77, 62);
+            doc.text("CORTEXA ELECTRONICS LLC", 14, 15);
+            doc.setFontSize(10); doc.setTextColor(60, 60, 60);
+            doc.text("DAMASCUS, SALIHIYA - CHAM HOTEL COMPLEX", 14, 22);
+            doc.setDrawColor(27, 77, 62); doc.setLineWidth(0.5); doc.line(14, 25, 282, 25);
+            doc.setFontSize(11); doc.setTextColor(0, 0, 0);
+            doc.text(`Invoice ID: ${currentQuoteId || '--'}`, 14, 33);
+            doc.text(`Customer: ${$('secondPartyName').value || '--'}`, 14, 39);
+            doc.text(`Date: ${$('recordTimestamp').innerText}`, 14, 45);
+            if (doc.autoTable) {
+                doc.autoTable({
+                    html: '#quoteBody', startY: 52,
+                    theme: 'grid',
+                    headStyles: { fillColor: [27, 77, 62], textColor: 255, fontSize: 8 },
+                    bodyStyles: { fontSize: 7, cellPadding: 2 },
+                    columnStyles: { 0: { cellWidth: 10 }, 3: { cellWidth: 14 }, 4: { cellWidth: 22 }, 5: { cellWidth: 16 }, 6: { cellWidth: 24 } }
+                });
+            }
+            doc.save(`Cortexa_${currentQuoteId || 'Invoice'}.pdf`);
+        }
+        function exportExcel() {
+            const table = document.createElement('table');
+            const tbody = document.createElement('tbody');
+            const header = document.createElement('tr');
+            ["NO", "ITEM", "MODEL", "QTY", "PRICE", "TAX %", "AMOUNT", "WARRANTY", "ORIGIN", "NOTES"].forEach(text => {
+                const th = document.createElement('th'); th.innerText = text; header.appendChild(th);
+            });
+            tbody.appendChild(header);
+            getTableData().forEach(rowData => {
+                const tr = document.createElement('tr');
+                Object.values(rowData).forEach(val => { const td = document.createElement('td'); td.innerText = val; tr.appendChild(td); });
+                tbody.appendChild(tr);
+            });
+            table.appendChild(tbody);
+            const wb = XLSX.utils.table_to_book(table, { sheet: "Invoice" });
+            XLSX.writeFile(wb, `Cortexa_${currentQuoteId || 'Invoice'}.xlsx`);
+        }
+        function importFile(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = new Uint8Array(e.target.result);
+                    const wb = XLSX.read(data, { type: 'array' });
+                    const ws = wb.Sheets[wb.SheetNames[0]];
+                    const json = XLSX.utils.sheet_to_json(ws, { header: 1 });
+                    populateTableFromImport(json);
+                    updateTotals();
+                    toast(currentLang === 'ar' ? 'تم الاستيراد بنجاح' : 'Imported successfully', 'success');
+                } catch (err) {
+                    toast('Import failed: ' + err.message, 'error');
+                }
+            };
+            reader.readAsArrayBuffer(file);
+            event.target.value = '';
+        }
+        function populateTableFromImport(rows) {
+            const tbody = $('quoteBody');
+            while (tbody.firstChild) tbody.removeChild(tbody.firstChild);
+            for (let i = 1; i < rows.length; i++) {
+                if (!rows[i] || rows[i].length < 2) continue;
+                addRow();
+                const row = tbody.rows[tbody.rows.length - 1];
+                for (let j = 0; j < 10; j++) setCellValue(row.cells[j], rows[i][j] !== undefined ? String(rows[i][j]) : '');
+                const qtyInp = row.cells[3].querySelector('input');
+                if (qtyInp) calculateAmount(qtyInp);
+            }
+            if (tbody.rows.length === 0) addRow();
+        }
+
+        // ==================== WHATSAPP / EMAIL ====================
+        function sendWhatsApp() {
+            const phone = $('custPhone').value.replace(/[^0-9]/g, '');
+            if (!phone) {
+                toast(currentLang === 'ar' ? 'الرجاء إدخال رقم هاتف الزبون أولاً' : 'Please enter customer phone first', 'warn');
+                return;
+            }
+            const customerName = $('secondPartyName').value || 'Customer';
+            const date = $('recordTimestamp').innerText;
+            let total = 0;
+            getTableData().forEach(it => { total += parseFloat(it.amount) || 0; });
+            const msg = currentLang === 'ar'
+                ? `مرحباً ${customerName}،\nفاتورتك رقم: ${currentQuoteId}\nالتاريخ: ${date}\nالإجمالي: ${total.toFixed(2)} USD\nشركة كورتيسكا للإلكترونيات`
+                : `Hello ${customerName},\nYour Invoice ID: ${currentQuoteId}\nDate: ${date}\nTotal Amount: ${total.toFixed(2)} USD\nCortexa Electronics LLC`;
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+        function sendEmail() {
+            const email = $('custEmail').value;
+            if (!email) {
+                toast(currentLang === 'ar' ? 'الرجاء إدخال إيميل الزبون أولاً' : 'Please enter customer email first', 'warn');
+                return;
+            }
+            const customerName = $('secondPartyName').value || 'Customer';
+            const date = $('recordTimestamp').innerText;
+            let total = 0;
+            getTableData().forEach(it => { total += parseFloat(it.amount) || 0; });
+            const subject = currentLang === 'ar' ? `فاتورة رقم ${currentQuoteId} - كورتيسكا` : `Invoice ${currentQuoteId} - Cortexa`;
+            const body = currentLang === 'ar'
+                ? `مرحباً ${customerName}،\nفاتورتك رقم: ${currentQuoteId}\nالتاريخ: ${date}\nالإجمالي: ${total.toFixed(2)} USD\nشركة كورتيسكا للإلكترونيات`
+                : `Hello ${customerName},\nYour Invoice ID: ${currentQuoteId}\nDate: ${date}\nTotal Amount: ${total.toFixed(2)} USD\nCortexa Electronics LLC`;
+            window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        }
+
+        // ==================== BACKUP ====================
+        async function backupData() {
+            try {
+                // Make sure the cache is fresh, then dump it
+                await refreshQuotes();
+                await refreshContacts();
+                const zip = new JSZip();
+                zip.file("cortexa_quotes.json", JSON.stringify(quotesCache, null, 2));
+                zip.file("cortexa_contacts.json", JSON.stringify(contactsCache, null, 2));
+                let summary = "Cortexa Electronics - Backup Summary\n";
+                summary += "Date: " + formatDate(new Date()) + "\n";
+                summary += "Total Records: " + (quotesCache.length || 0) + "\n\n";
+                quotesCache.forEach(q => {
+                    summary += `ID: ${q.id} | Type: ${q.type} | Customer: ${q.secondParty} | Date: ${q.timestamp}\n`;
+                });
+                zip.file("summary.txt", summary);
+                const content = await zip.generateAsync({ type: "blob" });
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(content);
+                link.download = `Cortexa_Backup_${formatDate(new Date()).replace(/\//g, '-')}.zip`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                toast(currentLang === 'ar' ? 'تم تنزيل النسخة الاحتياطية' : 'Backup downloaded', 'success');
+            } catch (err) {
+                toast('Backup failed: ' + err.message, 'error');
+            }
+        }
+
+        // ==================== EXPOSE ====================
+        window.toggleLanguage = toggleLanguage;
+        window.logout = logout;
+        window.login = login;
+        window.setInvoiceType = setInvoiceType;
+        window.addRow = addRow;
+        window.removeRow = removeRow;
+        window.calculateAmount = calculateAmount;
+        window.autoResizeTextarea = autoResizeTextarea;
+        window.autoResizeAllTextareas = autoResizeAllTextareas;
+        window.saveQuote = saveQuote;
+        window.loadQuotes = loadQuotes;
+        window.filterReport = filterReport;
+        window.loadQuote = loadQuote;
+        window.uploadSig = uploadSig;
+        window.openSigModal = openSigModal;
+        window.closeSigModal = closeSigModal;
+        window.clearSigPad = clearSigPad;
+        window.undoSigStroke = undoSigStroke;
+        window.saveSigFromPad = saveSigFromPad;
+        window.downloadSig = downloadSig;
+        window.clearSig = clearSig;
+        window.updateSignatures = updateSignatures;
+        window.printDocument = printDocument;
+        window.exportPDF = exportPDF;
+        window.exportExcel = exportExcel;
+        window.importFile = importFile;
+        window.sendWhatsApp = sendWhatsApp;
+        window.sendEmail = sendEmail;
+        window.backupData = backupData;
+        window.buildPrintShadow = buildPrintShadow;
+
+        // ==================== INIT ====================
+        window.addEventListener('DOMContentLoaded', async function() {
+            addRow();
+            applyLanguage('en');
+            setupSigPad();
+            updateTotals();
+            // Make sure every textarea in the table is sized to its content
+            autoResizeAllTextareas();
+
+            // Check the server-side session — restore dashboard if still logged in
+            try {
+                const auth = await apiAuth('check');
+                if (auth && auth.authenticated) {
+                    await showDashboard();
+                } else {
+                    showAuth();
+                }
+            } catch (e) {
+                // API not reachable → stay on the login screen
+                showAuth();
+                $('loginError').innerText =
+                    (currentLang === 'ar' ? 'تعذر الاتصال بالخادم. تأكد من إعدادات قاعدة البيانات في api/config.php ثم شغّل install.php'
+                                          : 'Cannot reach the server. Check api/config.php and run install.php.');
+            }
+
+            // Rebuild print shadow when data changes
+            document.addEventListener('input', function(e) {
+                // If the user is typing in a textarea, keep its height in sync
+                if (e.target && e.target.tagName === 'TEXTAREA') {
+                    autoResizeTextarea(e.target);
+                }
+                updateTotals();
+                // small debounce
+                clearTimeout(window._shadowTimer);
+                window._shadowTimer = setTimeout(buildPrintShadow, 250);
+            });
+            // Re-fit all textareas on window resize (column widths may change)
+            window.addEventListener('resize', autoResizeAllTextareas);
+        });
+
+        // Also rebuild before print as a safety net
+        window.addEventListener('beforeprint', function() {
+            updateLiveTime();
+            buildPrintShadow();
+        });
+    })();
+    </script>
+</body>
+</html>
